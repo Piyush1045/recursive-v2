@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web3 Wallet Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .form-step {
+      display: none;
+    }
+    .form-step.active {
+      display: block;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #555;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #45a049;
+    }
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+    }
+    .checkbox-group input {
+      width: auto;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Web3 Wallet Login</h1>
+    <div id="step1" class="form-step active">
+      <div class="form-group">
+        <label for="account-number">Account Number</label>
+        <input type="text" id="account-number" placeholder="Enter your account number">
+      </div>
+      <button class="btn" id="step1-next">Next</button>
+    </div>
+
+    <div id="step2" class="form-step">
+      <div class="form-group">
+        <label for="phone-number">Phone Number</label>
+        <input type="text" id="phone-number" placeholder="Enter your phone number">
+      </div>
+      <button class="btn" id="send-key">Send Private Key</button>
+    </div>
+
+    <div id="step3" class="form-step">
+      <div class="form-group">
+        <label for="private-key">Private Key</label>
+        <input type="text" id="private-key" placeholder="Enter your private key">
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="remember-me">
+        <label for="remember-me">Remember me</label>
+      </div>
+      <button class="btn" id="login-btn">Login</button>
+    </div>
+  </div>
+
+  <script>
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+
+    const step1Next = document.getElementById('step1-next');
+    const sendKeyBtn = document.getElementById('send-key');
+    const step3Next = document.getElementById('login-btn');
+
+    const accountNumberInput = document.getElementById('account-number');
+    const phoneNumberInput = document.getElementById('phone-number');
+    const privateKeyInput = document.getElementById('private-key');
+    const rememberMe = document.getElementById('remember-me');
+
+    let generatedPrivateKey = '';
+
+    // Step 1 -> Next
+    step1Next.addEventListener('click', function() {
+      if (!accountNumberInput.value.trim()) {
+        alert('Please enter account number');
+        return;
+      }
+      step1.classList.remove('active');
+      step2.classList.add('active');
+    });
+
+    // Step 2 -> Send Private Key
+    sendKeyBtn.addEventListener('click', function() {
+      if (!phoneNumberInput.value.trim()) {
+        alert('Please enter phone number');
+        return;
+      }
+      generatedPrivateKey = Math.floor(100000 + Math.random() * 900000).toString();
+      alert('Your private key (OTP) is: ' + generatedPrivateKey);
+      step2.classList.remove('active');
+      step3.classList.add('active');
+    });
+
+    // Step 3 -> Login (redirect here)
+    step3Next.addEventListener('click', function() {
+      if (privateKeyInput.value.trim() !== generatedPrivateKey) {
+        alert('Invalid private key. Try again.');
+        return;
+      }
+
+      if (rememberMe.checked) {
+        localStorage.setItem('web3LoggedIn', 'true');
+      }
+
+      // Save account number so search.html can access it
+      localStorage.setItem('web3AccountNumber', accountNumberInput.value.trim());
+
+      // Redirect to search.html
+      window.location.href = "search.html";
+    });
+  </script>
+</body>
+</html>
